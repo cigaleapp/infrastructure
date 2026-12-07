@@ -51,7 +51,7 @@ resource "hyperfluid_managed_postgresql_user" "pleye" {
 # ); the value is never stored in state or in a plaintext secret.
 resource "hyperfluid_managed_postgresql_user" "pleye_preview" {
   managed_postgresql = hyperfluid_managed_postgresql.pleye_db.id
-  username           = "pleye-preview"
+  username           = "pleye_readonly"
   permission_level   = "viewer"
   description        = "Read-only role used by pleye preview deployments"
 }
