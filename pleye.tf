@@ -44,6 +44,18 @@ resource "hyperfluid_managed_postgresql_user" "pleye" {
   description        = "Role used by the pleye app"
 }
 
+# Read-only role for pleye preview deployments (one app per pull request).
+# Preview apps reference the platform-managed internal-database-url secret
+# for this user (e.g.:
+#   biodimedia/dbaas/postgres/pleye-db/user/pleye-preview/internal-database-url
+# ); the value is never stored in state or in a plaintext secret.
+resource "hyperfluid_managed_postgresql_user" "pleye_preview" {
+  managed_postgresql = hyperfluid_managed_postgresql.pleye_db.id
+  username           = "pleye-preview"
+  permission_level   = "viewer"
+  description        = "Read-only role used by pleye preview deployments"
+}
+
 # ---------------------------------------------------------------------------
 # Secret
 # ---------------------------------------------------------------------------
