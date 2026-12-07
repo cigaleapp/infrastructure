@@ -41,5 +41,5 @@ variable "pleye_image_tag" {
 
 variable "pleye_tier" {
   type    = string
-  default = "small"
+  default = "large"
 }
